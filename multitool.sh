@@ -20,8 +20,11 @@ PROXY_LIST="$BASE/proxies.txt"; PROXY_DEAD="$BASE/.proxies_dead"; TARGETS="$BASE
 PLUGDIR="$BASE/plugins"; HOOK="$BASE/.grabber_hook"
 mkdir -p "$LOOT" "$WL" "$PH" "$LG" "$DZR" "$PLUGDIR" 2>/dev/null
 for f in .shodan_key .nvd_key "$SCOPE" "$PROXY_LIST" "$TARGETS" "$HOOK"; do [ -f "$f" ] || : > "$f"; done
-[ -f "$CFG" ] || printf 'THREADS=12\nBUDGET=3000\nHITS=3\nDELAY=0\nPROXY=\nTHEME=neon\nSOC_YT=https://youtube.com/@TR4GIX\nSOC_DC=https://discord.gg/Kmtp9TuZnj\nSOC_TT=https://tiktok.com/@tr4gix\nUPDATE_URL=https://raw.githubusercontent.com/tr4gix/tr4gix-mt/main\n' > "$CFG"
+[ -f "$CFG" ] || printf 'THREADS=12\nBUDGET=3000\nHITS=3\nDELAY=0\nPROXY=\nTHEME=neon\nSOC_YT=https://youtube.com/@TR4GIX\nSOC_DC=https://discord.gg/Kmtp9TuZnj\nSOC_TT=https://tiktok.com/@tr4gix\nUPDATE_URL=https://raw.githubusercontent.com/TR4GIX/TR4GIX-MULTITOOL/main\n' > "$CFG"
 . "$CFG"
+if [ "${UPDATE_URL:-}" = "https://raw.githubusercontent.com/tr4gix/tr4gix-mt/main" ]; then
+  UPDATE_URL="https://raw.githubusercontent.com/TR4GIX/TR4GIX-MULTITOOL/main"
+fi
 YT="${SOC_YT:-https://youtube.com/@TR4GIX}"; DC="${SOC_DC:-https://discord.gg/Kmtp9TuZnj}"; TT="${SOC_TT:-https://tiktok.com/@tr4gix}"
 
 theme(){ case "$THEME" in
@@ -133,16 +136,32 @@ echo -e "        ${DIM}os:$OS delay:${DELAY}ms proxies:$(grep -c . "$PROXY_LIST"
 check_update(){
   [ -z "$UPDATE_URL" ] && { warn "no update url set"; pause; return; }
   info "checking $UPDATE_URL"
-  local remote; remote=$(CURL -s "$UPDATE_URL/VERSION" | tr -d '[:space:]')
-  [ -z "$remote" ] && { bad "no VERSION file at that url"; pause; return; }
-  if [ "$remote" = "$VERSION" ]; then ok "up to date (v$VERSION)"; pause; return; fi
+  local t remote
+  t=$(tmpfile)
+  CURL -fsSL "$UPDATE_URL/multitool.sh" -o "$t" || {
+    bad "download failed — check repository/file"; pause; return;
+  }
+  remote=$(sed -n 's/^VERSION="\([^"]*\)".*/\1/p' "$t" | head -1)
+  [ -n "$remote" ] || { bad "invalid update file (VERSION not found)"; pause; return; }
+  if [ "$remote" = "$VERSION" ]; then
+    ok "up to date (v$VERSION)"
+    pause
+    return
+  fi
   warn "remote v$remote · local v$VERSION"
-  local a; a=$(ask "download update? y/N"); [ "$a" = y ] || return
-  local t; t=$(tmpfile)
-  CURL -s "$UPDATE_URL/tr4gix.sh" -o "$t"
-  [ -s "$t" ] || { bad "download failed"; pause; return; }
-  cp "$0" "$0.bak"; cp "$t" "$0"; chmod +x "$0"
-  ok "updated — restart (backup: $0.bak)"; pause; }
+  local a
+  a=$(ask "download update? y/N")
+  [ "$a" = y ] || return
+  cp "$0" "$0.bak" || { bad "could not create backup"; pause; return; }
+  cp "$t" "$0" && chmod +x "$0" || {
+    cp "$0.bak" "$0" 2>/dev/null
+    bad "update failed — original restored"
+    pause
+    return
+  }
+  ok "updated — restart (backup: $0.bak)"
+  pause
+}
 
 # ================= SOCIAL =================
 social(){ panel socials
