@@ -20,12 +20,17 @@ PROXY_LIST="$BASE/proxies.txt"; PROXY_DEAD="$BASE/.proxies_dead"; TARGETS="$BASE
 PLUGDIR="$BASE/plugins"; HOOK="$BASE/.grabber_hook"
 mkdir -p "$LOOT" "$WL" "$PH" "$LG" "$DZR" "$PLUGDIR" 2>/dev/null
 for f in .shodan_key .nvd_key "$SCOPE" "$PROXY_LIST" "$TARGETS" "$HOOK"; do [ -f "$f" ] || : > "$f"; done
-[ -f "$CFG" ] || printf 'THREADS=12\nBUDGET=3000\nHITS=3\nDELAY=0\nPROXY=\nTHEME=neon\nSOC_YT=https://youtube.com/@TR4GIX\nSOC_DC=https://discord.gg/Kmtp9TuZnj\nSOC_TT=https://tiktok.com/@tr4gix\nUPDATE_URL=https://raw.githubusercontent.com/TR4GIX/TR4GIX-MULTITOOL/main\n' > "$CFG"
+[ -f "$CFG" ] || printf 'THREADS=12\nBUDGET=3000\nHITS=3\nDELAY=0\nPROXY=\nTHEME=neon\nSOC_YT=https://youtube.com/@tr4gix?si=ZxYyeUW4SCKUaDh3\nSOC_DC=https://discord.gg/Kmtp9TuZnj\nUPDATE_URL=https://raw.githubusercontent.com/TR4GIX/TR4GIX-MULTITOOL/main\n' > "$CFG"
 . "$CFG"
 if [ "${UPDATE_URL:-}" = "https://raw.githubusercontent.com/tr4gix/tr4gix-mt/main" ]; then
   UPDATE_URL="https://raw.githubusercontent.com/TR4GIX/TR4GIX-MULTITOOL/main"
 fi
-YT="${SOC_YT:-https://youtube.com/@TR4GIX}"; DC="${SOC_DC:-https://discord.gg/Kmtp9TuZnj}"; TT="${SOC_TT:-https://tiktok.com/@tr4gix}"
+# Official links and updater source are fixed here (not editable in Settings).
+SOC_YT="https://youtube.com/@tr4gix?si=ZxYyeUW4SCKUaDh3"
+SOC_DC="https://discord.gg/Kmtp9TuZnj"
+UPDATE_REPO="https://github.com/TR4GIX/TR4GIX-MULTITOOL.git"
+UPDATE_URL="https://raw.githubusercontent.com/TR4GIX/TR4GIX-MULTITOOL/main"
+YT="$SOC_YT"; DC="$SOC_DC"
 
 theme(){ case "$THEME" in
   mono) R='\033[1m'; G=''; Y=''; B=''; C=''; M=''; W=''; DIM='\033[2m';;
@@ -63,8 +68,8 @@ trap 'echo; cleanup; phish_stop 2>/dev/null; warn "aborted"; exit 130' INT TERM
 
 have(){ command -v "$1" >/dev/null 2>&1; }
 need(){ have "$1" || { bad "missing: $1"; return 1; }; }
-pause(){ echo; read -rp "  ${DIM}enter…${D}" _; }
-ask(){ local v; read -rp "  ${C}▸${D} $1: " v; echo "$v"; }
+pause(){ echo; printf "%b" "  ${DIM}enter…${D}"; read -r _; }
+ask(){ local v; read -r -p "$(printf '%b' "  ${C}▸${D} $1: ")" v; echo "$v"; }
 is_root(){ [ "$(id -u)" = "0" ]; }
 ok(){ echo -e "  ${G}✔${D} $*"; }; bad(){ echo -e "  ${R}✘${D} $*"; }
 warn(){ echo -e "  ${Y}!${D} $*"; }; info(){ echo -e "  ${C}›${D} $*"; }
@@ -165,13 +170,12 @@ check_update(){
 
 # ================= SOCIAL =================
 social(){ panel socials
-  item 1 "YouTube  @TR4GIX"; item 2 "Discord  group"; item 3 "TikTok   @tr4gix"; item 4 "copy all links"; back
+  item 1 "YouTube  @TR4GIX"; item 2 "Discord  group"; item 3 "copy links"; back
   prompt; read -r c
   case $c in
     1) open_url "$YT"; ok "$YT";;
     2) open_url "$DC"; ok "$DC";;
-    3) open_url "$TT"; ok "$TT";;
-    4) printf '%s\n%s\n%s\n' "$YT" "$DC" "$TT" | tee "$LOOT/social.txt"; ok saved;;
+    3) printf '%s\n%s\n' "$YT" "$DC" | tee "$LOOT/social.txt"; ok saved;;
     0) return;;
   esac; pause; }
 
@@ -202,14 +206,10 @@ settings(){ panel settings
   v=$(ask "delay ms [$DELAY]"); [ -n "$v" ] && DELAY=$v
   v=$(ask "theme neon/dark/mono [$THEME]"); [ -n "$v" ] && THEME=$v
   v=$(ask "single proxy [$PROXY]"); PROXY=$v
-  step socials
-  v=$(ask "youtube [$SOC_YT]"); [ -n "$v" ] && SOC_YT=$v
-  v=$(ask "discord [$SOC_DC]"); [ -n "$v" ] && SOC_DC=$v
-  v=$(ask "tiktok [$SOC_TT]"); [ -n "$v" ] && SOC_TT=$v
-  v=$(ask "update url [$UPDATE_URL]"); [ -n "$v" ] && UPDATE_URL=$v
-  printf 'THREADS=%s\nBUDGET=%s\nHITS=%s\nDELAY=%s\nPROXY=%s\nTHEME=%s\nSOC_YT=%s\nSOC_DC=%s\nSOC_TT=%s\nUPDATE_URL=%s\n' \
-    "$THREADS" "$BUDGET" "$HITS" "$DELAY" "$PROXY" "$THEME" "$SOC_YT" "$SOC_DC" "$SOC_TT" "$UPDATE_URL" > "$CFG"
-  YT="$SOC_YT"; DC="$SOC_DC"; TT="$SOC_TT"; theme; ok saved; pause; }
+  # Social links and update source are fixed; only general preferences are saved.
+  printf 'THREADS=%s\nBUDGET=%s\nHITS=%s\nDELAY=%s\nPROXY=%s\nTHEME=%s\n' \
+    "$THREADS" "$BUDGET" "$HITS" "$DELAY" "$PROXY" "$THEME" > "$CFG"
+  theme; ok saved; pause; }
 
 proxy_mgr(){ panel "proxy rotation"; info "$(grep -c . "$PROXY_LIST") proxies"
   item 1 "add"; item 2 "import file"; item 3 "fetch free list"; item 4 "clear dead"; item 5 "test all"; back
@@ -406,7 +406,7 @@ n_auto(){ panel "auto recon"; local t; t=$(ask target); [ -z "$t" ] && return; n
 
 batch_mode(){ panel "batch recon"; local done_f="$TARGETS.done"
   [ -f "$TARGETS" ] || { : > "$TARGETS"; warn "created $TARGETS"; pause; return; }
-  item r "reset"; item s "start / resume"; back; local m; read -rp "  ${C}▸${D} " m
+  item r "reset"; item s "start / resume"; back; local m; read -r -p "$(printf '%b' "  ${C}▸${D} ")" m
   [ "$m" = r ] && { : > "$done_f"; ok reset; pause; return; }
   [ "$m" = s ] || return
   local all todo; all=$(grep -c . "$TARGETS"); todo=$(grep -vxF -f "$done_f" "$TARGETS" 2>/dev/null | grep -c . || echo 0)
@@ -426,7 +426,7 @@ grab_site(){ panel "site grabber → zip"; local s; s=$(ask site); [ -z "$s" ] &
   s=$(printf '%s' "$s" | sed -E 's#^https?://##; s#/.*$##'); owner_match "$s" && owner_screen
   scope_check "$s" || return; dz_init "$s"
   echo -e "\n  ${M}[${W}1${M}]${D} full   ${M}[${W}2${M}]${D} code+docs   ${M}[${W}3${M}]${D} custom"
-  local mode ex; read -rp "  ${C}▸${D} mode: " mode
+  local mode ex; read -r -p "$(printf '%b' "  ${C}▸${D} mode: ")" mode
   case $mode in 1)mode=all;ex="";; 2)mode=code;ex="$GRAB_EXT";; 3)mode=code;ex=$(ask "ext");ex=${ex:-$GRAB_EXT};; *) return;; esac
   local maxd; maxd=$(ask "depth [3]"); maxd=${maxd:-3}
   local maxp; maxp=$(ask "pages [400]"); maxp=${maxp:-400}
@@ -635,7 +635,7 @@ PY
 dz_report(){ panel report
   local p; p=$(ls -1t "$DZR" 2>/dev/null | head -12 | nl -w2 -s') '); [ -z "$p" ] && { warn none; pause; return; }
   echo "$p"; local n; n=$(ask pick); DZ="$DZR/$(ls -1t "$DZR" | sed -n "${n}p")"
-  echo -e "  ${M}1${D} markdown   ${M}2${D} html"; local f; read -rp "  ${C}▸${D} format: " f
+  echo -e "  ${M}1${D} markdown   ${M}2${D} html"; local f; read -r -p "$(printf '%b' "  ${C}▸${D} format: ")" f
   if [ "$f" = 2 ]; then
     local r="$DZ/report.html" img=""
     if have chromium || have chromium-browser || have google-chrome || have wkhtmltoimage; then
@@ -903,7 +903,7 @@ case $c in 1)o_user;;2)o_email;;3)o_phone;;4)o_telegram;;5)o_tiktok;;6)o_insta_c
 # ================= DORK =================
 DQ=()
 dork_add(){ panel "add clause"; echo " 1 site: 2 inurl: 3 intitle: 4 intext: 5 filetype: 6 ext: 7 \"phrase\" 8 -exclude 9 before: 10 after: 11 raw"
-  read -rp "  ${C}▸${D} op: " o; local v
+  read -r -p "$(printf '%b' "  ${C}▸${D} op: ")" o; local v
   case $o in 1)v=$(ask d);DQ+=("site:$v");;2)v=$(ask f);DQ+=("inurl:$v");;3)v=$(ask t);DQ+=("intitle:\"$v\"");;
    4)v=$(ask t);DQ+=("intext:\"$v\"");;5)v=$(ask e);DQ+=("filetype:$v");;6)v=$(ask e);DQ+=("ext:$v");;
    7)v=$(ask p);DQ+=("\"$v\"");;8)v=$(ask t);DQ+=("-$v");;9)v=$(ask d);DQ+=("before:$v");;10)v=$(ask d);DQ+=("after:$v");;
@@ -936,7 +936,7 @@ phish_start(){ panel "phishing page"
   echo -e "  ${M}1${D} Discord  ${M}2${D} Steam  ${M}3${D} Netflix  ${M}4${D} PayPal"
   echo -e "  ${M}5${D} Roblox   ${M}6${D} Twitter ${M}7${D} Gmail   ${M}8${D} Microsoft"
   echo -e "  ${M}9${D} Apple    ${M}10${D} TikTok  ${M}11${D} Generic"
-  local t b c; read -rp "  ${C}▸${D} brand: " t
+  local t b c; read -r -p "$(printf '%b' "  ${C}▸${D} brand: ")" t
   case $t in 1)b=Discord;c=#5865F2;;2)b=Steam;c=#171a21;;3)b=Netflix;c=#e50914;;4)b=PayPal;c=#003087;;
    5)b=Roblox;c=#e2231a;;6)b=Twitter;c=#1d9bf0;;7)b=Gmail;c=#1a73e8;;8)b=Microsoft;c=#0067b8;;
    9)b=Apple;c=#000;;10)b=TikTok;c=#000;;11)b="Sign in";c=#1877f2;;*) return;; esac
@@ -1296,7 +1296,7 @@ u_vpn(){ panel "free proxy fetch"
   local a; a=$(ask "save? y/N"); [ "$a" = y ] && CURL -s "https://api.proxyscrape.com/v2/?request=getproxies&protocol=http&timeout=5000" | sed 's#^#http://#' >> "$PROXY_LIST"
   pause; }
 u_ytdl(){ panel "youtube dl"; need yt-dlp || { pause; return; }; yt-dlp -P "$LOOT" "$(ask url)"; pause; }
-u_backup(){ panel "backup / restore"; item 1 backup; item 2 restore; back; local c; read -rp "  ${C}▸${D} " c
+u_backup(){ panel "backup / restore"; item 1 backup; item 2 restore; back; local c; read -r -p "$(printf '%b' "  ${C}▸${D} ")" c
   [ "$c" = 1 ] && { tar czf "$LOOT/backup_$(date +%s).tar.gz" -C "$HOME" tr4gix-mt 2>/dev/null; ok "in loot"; }
   [ "$c" = 2 ] && { local f; f=$(ask tar); [ -f "$f" ] && tar xzf "$f" -C "$HOME" && ok restored; }; pause; }
 menu_utils(){ while :; do panel utils; cat <<EOF
@@ -1442,7 +1442,7 @@ main(){ seed_wl; load_plugins
     echo -e "   ${M}[${W}19${M}]${D} install   ${M}[${W}20${M}]${D} plugins   ${M}[${W}21${M}]${D} downloads   ${M}[${W}22${M}]${D} SOCIAL   ${M}[${W}23${M}]${D} update   ${M}[${W}0${M}]${D} exit"
     prompt; read -r c
     case $c in
-      1)n_auto;;2)ad_find;;3)panel grab; item 1 "grab site"; item 2 "diff grabs"; read -rp "  ${C}▸${D} " x; [ "$x" = 1 ] && grab_site; [ "$x" = 2 ] && grab_diff;;
+      1)n_auto;;2)ad_find;;3)panel grab; item 1 "grab site"; item 2 "diff grabs"; read -r -p "$(printf '%b' "  ${C}▸${D} ")" x; [ "$x" = 1 ] && grab_site; [ "$x" = 2 ] && grab_diff;;
       4)menu_audit;;5)link_bypass;;6)menu_phish;;7)menu_brute;;8)menu_web;;9)menu_osint;;
       10)d_auto;;11)menu_discord;;12)menu_crypto;;13)menu_utils;;14)menu_gen;;15)settings;;
       16)proxy_mgr;;17)scope_edit;;18)batch_mode;;19)install_tools;;20)menu_plugins;;
