@@ -76,6 +76,7 @@ pkg install git -y
 git clone https://github.com/TR4GIX/TR4GIX-MULTITOOL.git
 cd TR4GIX-MULTITOOL
 chmod +x multitool.sh
+chmod +x /data/data/com.termux/files/home/tr4gix-mt/dossiers/
 bash multitool.sh
 ```
 
