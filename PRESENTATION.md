@@ -34,7 +34,13 @@ Voici une démonstration du multitool en fonctionnement :
 
 [▶ CLIQUE ICI POUR VOIR LA VIDÉO](assets/demo-multitool.mp4)
 
-## ⚙️ 5. Informations
+## 🎬 5. Démonstration DOS
+
+Voici une démonstration de la fonction DOS en fonctionnement :
+
+[▶ CLIQUE ICI POUR VOIR LA VIDÉO](assets/DOS-PROOVE.mp4)
+
+## ⚙️ 6. Informations
 
 - Nom : TR4GIX MULTITOOL
 - Créateur : TR4GIX
@@ -42,7 +48,7 @@ Voici une démonstration du multitool en fonctionnement :
 - Langage : Bash
 - Plateforme : Termux
 
-## 🌐 6. Rejoins-nous
+## 🌐 7. Rejoins-nous
 
 **YouTube :** https://youtube.com/@tr4gix
 
