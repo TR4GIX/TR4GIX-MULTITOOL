@@ -3,7 +3,7 @@
 
 # ◈ TR4GIX MULTITOOL
 
-### THE ULTIMATE TERMUX TOOLKIT
+### THE ULTIMATE TERMUX MULTITOOL
 
 ![Platform](https://img.shields.io/badge/PLATFORM-TERMUX-8B5CF6?style=for-the-badge)
 ![Language](https://img.shields.io/badge/LANGUAGE-BASH-7C3AED?style=for-the-badge)
@@ -56,6 +56,7 @@ This project is intended for educational and authorized use only.
 **TR4GIX**
 
 GitHub: https://github.com/TR4GIX
+YouTube: https://youtube.com/@tr4gix?si=GJKLcvhte8_hlQVw
 
 ---
 
@@ -63,6 +64,6 @@ GitHub: https://github.com/TR4GIX
 
 ### ◈ TR4GIX MULTITOOL
 
-**POWERED BY TR4GIX**
+**CREATED BY TR4GIX**
 
 </div>
