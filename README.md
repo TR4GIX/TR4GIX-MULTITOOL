@@ -1,69 +1,109 @@
 
 <div align="center">
 
-# ◈ TR4GIX MULTITOOL
+# ⚡ TR4GIX MULTITOOL
 
-### THE ULTIMATE TERMUX MULTITOOL
+### Le multitool tout-en-un pour Termux
 
-![Platform](https://img.shields.io/badge/PLATFORM-TERMUX-8B5CF6?style=for-the-badge)
-![Language](https://img.shields.io/badge/LANGUAGE-BASH-7C3AED?style=for-the-badge)
-![Version](https://img.shields.io/badge/PROJECT-TR4GIX-9333EA?style=for-the-badge)
+![Bash](https://img.shields.io/badge/Language-Bash-8A2BE2?style=for-the-badge)
+![Android](https://img.shields.io/badge/Platform-Termux-00C7B7?style=for-the-badge)
+![Creator](https://img.shields.io/badge/Created%20by-TR4GIX-ff00cc?style=for-the-badge)
 
-**Created by TR4GIX**
+**Développé par TR4GIX**
+
+[📖 Présentation](PRESENTATION.md) · [GitHub](https://github.com/TR4GIX/TR4GIX-MULTITOOL) · [YouTube](https://youtube.com/@tr4gix) · [Discord](https://discord.gg/Kmtp9TuZnj)
 
 </div>
 
 ---
 
-## ✦ ABOUT
+## 🚀 Présentation
 
-TR4GIX MULTITOOL is a multifunctional toolkit designed for Android using Termux.
+**TR4GIX MULTITOOL** est un outil développé en Bash proposant une interface avec plusieurs catégories et fonctionnalités accessibles directement depuis Termux.
 
-A collection of tools accessible through one simple interface.
+## 📸 Aperçu du projet
 
-## ⚡ FEATURES
+<div align="center">
 
-- Multiple integrated tools
-- Easy-to-use menu
-- Update system
-- Custom configurations
-- Termux compatibility
+### Menu principal
+![Menu principal](assets/menu-principal.jpg)
 
-## 📥 INSTALLATION
+### Menu OSINT
+![Menu OSINT](assets/menu-osint.jpg)
+
+### Menu Phishing
+![Menu Phishing](assets/menu-phishing.jpg)
+
+</div>
+
+## 🎬 Démonstration
+
+[▶ Regarder la vidéo de présentation](assets/demo-multitool.mp4)
+
+## 🛠️ Catégories disponibles
+
+| N° | Catégorie |
+|---|---|
+| 1 | Recon |
+| 2 | Admin / DB |
+| 3 | Grab + Diff |
+| 4 | Audit |
+| 5 | Bypasser |
+| 6 | Phishing |
+| 7 | Brute |
+| 8 | Web Tools |
+| 9 | OSINT |
+| 10 | DOS |
+| 11 | Discord |
+| 12 | Crypto |
+| 13 | Utils |
+| 14 | Generators |
+| 15 | Settings |
+| 16 | Proxies |
+| 17 | Scope |
+| 18 | Batch |
+| 19 | Install |
+| 20 | Plugins |
+| 21 | Downloads |
+| 22 | Social |
+| 23 | Update |
+
+## 📥 Installation
 
 ```bash
-pkg update && pkg install git -y
-
+pkg update && pkg upgrade -y
+pkg install git -y
 git clone https://github.com/TR4GIX/TR4GIX-MULTITOOL.git
-
 cd TR4GIX-MULTITOOL
-
 chmod +x multitool.sh
-
 bash multitool.sh
 ```
 
-## 🔄 UPDATE
+## 🔄 Mise à jour
 
-Open TR4GIX MULTITOOL and use the built-in update option to check for new versions.
+Depuis le menu principal, sélectionne l'option **23 — Update**.
 
-## ⚠️ DISCLAIMER
+## 📱 Compatibilité
 
-This project is intended for educational and authorized use only.
+- Android
+- Termux
+- Bash
+- Connexion Internet pour les fonctionnalités en ligne
 
-## 👑 DEVELOPER
+## 🌐 Réseaux
 
-**TR4GIX**
+- **YouTube :** https://youtube.com/@tr4gix
+- **Discord :** https://discord.gg/Kmtp9TuZnj
+- **GitHub :** https://github.com/TR4GIX
 
-GitHub: https://github.com/TR4GIX
-YouTube: https://youtube.com/@tr4gix?si=GJKLcvhte8_hlQVw
+## ⚠️ Utilisation responsable
+
+Projet à but éducatif. Utilise les fonctionnalités uniquement sur tes propres systèmes ou avec une autorisation explicite.
 
 ---
 
 <div align="center">
 
-### ◈ TR4GIX MULTITOOL
-
-**CREATED BY TR4GIX**
+**MADE BY TR4GIX ❤️**
 
 </div>
